@@ -3,7 +3,7 @@ name: Registry Bump
 # bulla-registry starts this after each @bulla/registry release (bulla-registry-notify), passing the new
 # version. It bumps the package, runs the checks, commits the bump to main as releasebot-bulla, and
 # deploys the networks whose manifest changed (Deploy); Promote Pending moves dev once each has synced.
-# A new major fails: a breaking registry release needs a deliberate bump.
+# Any new version is bumped, a new major included: the tests and Deploy check it, and prod only moves on Promote.
 
 on:
   workflow_dispatch:
@@ -50,9 +50,6 @@ jobs:
           if [ "$current" = "$VERSION" ]; then
             echo "Already on @bulla/registry $VERSION"
             echo "skip=true" >> "$GITHUB_OUTPUT"
-          elif [ "${current%%.*}" != "${VERSION%%.*}" ]; then
-            echo "::error::@bulla/registry $VERSION is a new major (from $current). A breaking registry release needs a deliberate bump."
-            exit 1
           fi
 
       - name: Bump
