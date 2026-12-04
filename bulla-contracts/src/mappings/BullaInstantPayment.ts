@@ -56,6 +56,7 @@ export function handleInstantPayment(event: InstantPayment): void {
 
 export function handleInstantPaymentTagUpdated(event: InstantPaymentTagUpdated): void {
   getOrCreateBullaTransaction(event.transaction.from, event);
+  getOrCreateBullaTransaction(event.params.updatedBy, event);
   const instantPaymentId: string = hexStringToLowercase(event.params.txAndLogIndexHash.toHexString());
   const instantPaymentEvent = InstantPaymentEvent.load(instantPaymentId);
 
