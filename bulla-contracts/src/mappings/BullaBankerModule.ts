@@ -6,6 +6,8 @@ import { getOrCreateUser, getOrCreateBullaTransaction } from "../functions/commo
 export function handleBullaBankerModuleDeploy(event: BullaBankerModuleDeploy): void {
   getOrCreateBullaTransaction(event.transaction.from, event);
   const ev = event.params;
+  getOrCreateBullaTransaction(ev.safe, event);
+  getOrCreateBullaTransaction(ev.initiator, event);
   const safeUser = getOrCreateUser(ev.safe);
 
   const bullaGnosisModuleConfigId = getGnosisModuleConfigId(event);
