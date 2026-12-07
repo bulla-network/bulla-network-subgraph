@@ -6,6 +6,7 @@ import { getOrCreateUser, getOrCreateBullaTransaction } from "../functions/commo
 export function handlePoolCreated(event: PoolCreated): void {
   getOrCreateBullaTransaction(event.transaction.from, event);
   const ev = event.params;
+  getOrCreateBullaTransaction(ev.owner, event);
 
   // Create the dynamic data source for the new pool
   BullaFactoringV2_1Pool.create(ev.pool);

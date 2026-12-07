@@ -12,6 +12,7 @@ import { BULLA_CLAIM_VERSION_V1, getOrCreateBullaTransaction } from "../function
 
 export function handleBullaTagUpdated(event: BullaTagUpdated): void {
   getOrCreateBullaTransaction(event.transaction.from, event);
+  getOrCreateBullaTransaction(event.params.updatedBy, event);
   const ev = event.params;
   const tag = ev.tag.toString();
   const tokenId = ev.tokenId.toString();
